@@ -1,6 +1,6 @@
 """
 API Model Library — per-token inference pricing
-Pricing as of November 8, 2026
+Pricing as of November 15, 2026
 
 Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
          ai.google.dev/gemini-api/docs/pricing, docs.x.ai/docs/models,
@@ -40,10 +40,11 @@ MODEL_LIBRARY = {
     "GPT-5 Nano":            {"provider": "OpenAI",    "input": 0.05,  "output": 0.4,   "notes": "Cheapest OpenAI option"},
     "GPT-4.1":               {"provider": "OpenAI",    "input": 2,     "output": 8,     "notes": "Strong all-rounder, 1M context"},
     "GPT-4.1 Mini":          {"provider": "OpenAI",    "input": 0.4,   "output": 1.6,   "notes": "Efficient mid-tier, 1M context"},
-    "GPT-4.1 Nano":          {"provider": "OpenAI",    "input": 0.1,   "output": 0.4,   "notes": "Fastest & cheapest GPT-4.1"},
     "o3":                    {"provider": "OpenAI",    "input": 2,     "output": 8,     "notes": "Reasoning model. Retires Dec 11, 2026"},
     "GPT-Rosalind Research": {"provider": "OpenAI",    "input": 5,     "output": 25,    "notes": "Life-sciences reasoning model (biology/drug discovery). Trusted-access program only (qualified research orgs); billing begins Oct 5, 2026. Cached input $0.50; no cache-write pricing"},
     "GPT-Rosalind Discovery": {"provider": "OpenAI",   "input": 5,     "output": 25,    "notes": "Second GPT-Rosalind life-sciences tier, same rate as Rosalind Research. Trusted-access program only. Cached input $0.50; no cache-write pricing. Added Oct 25, 2026 refresh"},
+    "Claude Fable 5.2":      {"provider": "Anthropic", "input": 8,     "output": 40,    "notes": "New most-capable Anthropic model, 1M context. Retires not sooner than Nov 9, 2027. Cache read 2.5%. Added Nov 15, 2026 refresh"},
+    "Claude Mythos 5.2":     {"provider": "Anthropic", "input": 8,     "output": 40,    "notes": "Limited availability (Cyber Verification Program); same rate as Fable 5.2. Added Nov 15, 2026 refresh"},
     "Claude Fable 5.1":      {"provider": "Anthropic", "input": 10,    "output": 50,    "notes": "Most capable GA Anthropic model, 1M context, Sep 1, 2026. Cache read $0.25 (2.5%)"},
     "Claude Mythos 5.1":     {"provider": "Anthropic", "input": 10,    "output": 50,    "notes": "Limited availability (Project Glasswing); same rate as Fable 5.1"},
     "Claude Fable 5":        {"provider": "Anthropic", "input": 10,    "output": 50,    "notes": "Previous Fable generation, 1M context, Jun 2026"},
@@ -77,7 +78,7 @@ MODEL_LIBRARY = {
     "Grok 4.20":             {"provider": "xAI",       "input": 1.25,  "output": 2.5,   "notes": "1M context (price cut from $2/$6); corrected from a stale '2M context' note (docs.x.ai lists maxPromptLength 1,000,000)"},
     "Grok Build 0.1":        {"provider": "xAI",       "input": 1,     "output": 2,     "notes": "Agentic build model; doubles above 200K-token prompts"},
     "Grok 4.20 Multi-Agent": {"provider": "xAI",       "input": 1.25,  "output": 2.50,  "notes": "New multi-agent variant of Grok 4.20, 1M context; doubles above 200K-token prompts ($2.50/$5.00). Added Nov 8, 2026 refresh"},
-    "Mistral Large 4":       {"provider": "Mistral",   "input": 0.70,  "output": 2.10,  "notes": "Open-weight multimodal flagship, v26.10. New launch sale as of Nov 1, 2026 refresh: page string reads \"Launch pricing: 50% off for 2 weeks\" (no exact end date given), implied list ~$1.40/$4.20. Cached input $0.07"},
+    "Mistral Large 4":       {"provider": "Mistral",   "input": 0.70,  "output": 2.10,  "notes": "Open-weight multimodal flagship, v26.10. As of Nov 15, 2026 the page shows no \"launch\"/\"sale\"/\"promo\" language at all (two refreshes running) -- looks to have become the standing price rather than a lapsing sale. Cached input $0.07"},
     "Mistral Large 3":       {"provider": "Mistral",   "input": 0.5,   "output": 1.5,   "notes": "675B params, via Mistral API. Deprecated Oct 31, 2026, tentative retirement Apr 30, 2027, replacement Mistral Large 4 (docs.mistral.ai/getting-started/models). Dropped off the live pricing page but still billable; price unchanged"},
     "Mistral Medium 3.5":    {"provider": "Mistral",   "input": 1.5,   "output": 7.5,   "notes": "Mid-tier flagship, 262K context, Jun 2026. Deprecated Oct 31, 2026, tentative retirement Apr 30, 2027, replacement Mistral Large 4. Dropped off the live pricing page but still billable; price unchanged"},
     "Mistral Small 4":       {"provider": "Mistral",   "input": 0.15,  "output": 0.6,   "notes": "Hybrid reasoning, multimodal, 262K context"},
@@ -128,6 +129,7 @@ MODEL_LIBRARY = {
     "Muse Glimmer 30B":      {"provider": "Meta",       "input": 0.30,  "output": 1.20,  "notes": "Efficient Muse tier, Aug 2026. Via OpenRouter, single live host (DeepInfra), down from $0.35/$1.50.", "direct": False},
     "Llama 4 Maverick":      {"provider": "Meta",       "input": 0.35, "output": 1.00, "notes": "Open-weights 400B MoE (17B active). Via OpenRouter, repriced to median of 3 hosts (Parasail $0.35/$1.00, up from single-cheapest-host DigitalOcean $0.1875/$0.6525; Google ties on input at $0.35/$1.15).", "direct": False},
     "Llama 4 Scout":         {"provider": "Meta",       "input": 0.10,  "output": 0.3,   "notes": "Open-weights, efficient Llama 4 variant. Via OpenRouter.", "direct": False},
+    "Muse Ember":            {"provider": "Meta",       "input": 0.10,  "output": 0.50,  "notes": "New Meta model, Nov 2026. Via OpenRouter; 2 hosts (Google, Meta) agree exactly. Added Nov 15, 2026 refresh.", "direct": False},
 }
 
 API_MODELS = [name for name, m in MODEL_LIBRARY.items() if m["input"] is not None]

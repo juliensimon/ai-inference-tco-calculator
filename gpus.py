@@ -1,6 +1,6 @@
 """
 GPU Instance Library — per-GPU on-demand hourly pricing for inference
-Pricing as of November 8, 2026
+Pricing as of November 15, 2026
 
 Sources: aws.amazon.com, cloud.google.com, prices.azure.com,
          coreweave.com, crusoe.ai, lambda.ai, runpod.io,
@@ -112,30 +112,30 @@ GPU_LIBRARY = {
     "Lambda - H100 PCIe":                   {"provider": "Lambda",    "gpu": "H100",  "cost_hr": 3.29,  "vram_gb": 80,  "notes": "1-GPU instance"},
     "Lambda - H100 SXM":                    {"provider": "Lambda",    "gpu": "H100",  "cost_hr": 3.99,  "vram_gb": 80,  "notes": "8-GPU node pricing"},
     # ── RunPod ───────────────────────────────────────────────────────────────
-    "RunPod - A100 PCIe 80GB":              {"provider": "RunPod",    "gpu": "A100",  "cost_hr": 1.79,  "vram_gb": 80,  "notes": "Secure Cloud on-demand (up from 1.59)"},
-    "RunPod - A100 SXM 80GB":               {"provider": "RunPod",    "gpu": "A100",  "cost_hr": 1.79,  "vram_gb": 80,  "notes": "Secure Cloud on-demand (up from 1.59)"},
-    "RunPod - B200":                        {"provider": "RunPod",    "gpu": "B200",  "cost_hr": 7.99,  "vram_gb": 192, "notes": "Secure Cloud on-demand (up from 6.79)"},
-    "RunPod - B300":                        {"provider": "RunPod",    "gpu": "B300",  "cost_hr": 8.99,  "vram_gb": 288, "notes": "Secure Cloud on-demand (up from 7.89)"},
+    "RunPod - A100 PCIe 80GB":              {"provider": "RunPod",    "gpu": "A100",  "cost_hr": 2.09,  "vram_gb": 80,  "notes": "Secure Cloud on-demand (up from 1.79)"},
+    "RunPod - A100 SXM 80GB":               {"provider": "RunPod",    "gpu": "A100",  "cost_hr": 2.19,  "vram_gb": 80,  "notes": "Secure Cloud on-demand (up from 1.79; now diverges from PCIe, previously identical)"},
+    "RunPod - B200":                        {"provider": "RunPod",    "gpu": "B200",  "cost_hr": 7.99,  "vram_gb": 192, "notes": "Secure Cloud on-demand"},
+    "RunPod - B300":                        {"provider": "RunPod",    "gpu": "B300",  "cost_hr": 8.99,  "vram_gb": 288, "notes": "Secure Cloud on-demand"},
     "RunPod - H100 NVL":                    {"provider": "RunPod",    "gpu": "H100",  "cost_hr": 3.19,  "vram_gb": 94,  "notes": "Secure Cloud on-demand"},
     "RunPod - H100 PCIe":                   {"provider": "RunPod",    "gpu": "H100",  "cost_hr": 2.89,  "vram_gb": 80,  "notes": "Secure Cloud on-demand"},
-    "RunPod - H100 SXM":                    {"provider": "RunPod",    "gpu": "H100",  "cost_hr": 3.99,  "vram_gb": 80,  "notes": "Secure Cloud on-demand (up from 3.49)"},
-    "RunPod - H200 SXM":                    {"provider": "RunPod",    "gpu": "H200",  "cost_hr": 5.29,  "vram_gb": 141, "notes": "Secure Cloud on-demand (up from 4.59)"},
-    "RunPod - L4":                          {"provider": "RunPod",    "gpu": "L4",    "cost_hr": 0.59,  "vram_gb": 24,  "notes": "Secure Cloud on-demand (up from 0.49)"},
+    "RunPod - H100 SXM":                    {"provider": "RunPod",    "gpu": "H100",  "cost_hr": 4.39,  "vram_gb": 80,  "notes": "Secure Cloud on-demand (up from 3.99)"},
+    "RunPod - H200 SXM":                    {"provider": "RunPod",    "gpu": "H200",  "cost_hr": 5.29,  "vram_gb": 141, "notes": "Secure Cloud on-demand"},
+    "RunPod - L4":                          {"provider": "RunPod",    "gpu": "L4",    "cost_hr": 0.69,  "vram_gb": 24,  "notes": "Secure Cloud on-demand (up from 0.59)"},
     "RunPod - L40S":                        {"provider": "RunPod",    "gpu": "L40S",  "cost_hr": 1.09,  "vram_gb": 48,  "notes": "Secure Cloud on-demand"},
-    "RunPod - RTX PRO 6000":                {"provider": "RunPod",    "gpu": "RTX PRO 6000", "cost_hr": 2.49, "vram_gb": 96, "notes": "Secure Cloud on-demand (up from 2.09)"},
+    "RunPod - RTX PRO 6000":                {"provider": "RunPod",    "gpu": "RTX PRO 6000", "cost_hr": 2.69, "vram_gb": 96, "notes": "Secure Cloud on-demand (up from 2.49)"},
     # ── Together AI ──────────────────────────────────────────────────────────
-    "Together - B200":                      {"provider": "Together",  "gpu": "B200",  "cost_hr": 8.99,  "vram_gb": 192, "notes": "Dedicated Endpoints on-demand; GPU Clusters tier is $8.19"},
-    "Together - B300":                      {"provider": "Together",  "gpu": "B300",  "cost_hr": 9.99,  "vram_gb": 288, "notes": "GPU Clusters tier on-demand; self-serve pricing returned after being Contact-us-only at the Sep 27, 2026 refresh"},
-    "Together - H100":                      {"provider": "Together",  "gpu": "H100",  "cost_hr": 3.99,  "vram_gb": 80,  "notes": "GPU Clusters tier on-demand; Dedicated Endpoints tier is $5.49. No promo end-date language found on the page as of Oct 4, 2026 (previously noted as expiring Sep 30, 2026)"},
-    "Together - H200":                      {"provider": "Together",  "gpu": "H200",  "cost_hr": 5.99,  "vram_gb": 141, "notes": "GPU Clusters tier on-demand; self-serve pricing returned after being Contact-us-only at the Sep 27, 2026 refresh"},
+    "Together - B200":                      {"provider": "Together",  "gpu": "B200",  "cost_hr": 9.29,  "vram_gb": 192, "notes": "Dedicated Inference tier on-demand (renamed from Dedicated Endpoints), up from 8.99; GPU Clusters tier now the same price ($9.29, up from 8.19) -- both tiers converged"},
+    "Together - B300":                      {"provider": "Together",  "gpu": "B300",  "cost_hr": 11.49, "vram_gb": 288, "notes": "GPU Clusters tier on-demand, up from 9.99"},
+    "Together - H100":                      {"provider": "Together",  "gpu": "H100",  "cost_hr": 3.99,  "vram_gb": 80,  "notes": "GPU Clusters tier on-demand; Dedicated Inference tier is $5.49"},
+    "Together - H200":                      {"provider": "Together",  "gpu": "H200",  "cost_hr": 5.99,  "vram_gb": 141, "notes": "GPU Clusters tier on-demand"},
     # ── Vast.ai ──────────────────────────────────────────────────────────────
-    "Vast.ai - A100 SXM 80GB":              {"provider": "Vast.ai",   "gpu": "A100",  "cost_hr": 1.17,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts, 80GB only (n=8, num_gpus=1 filter, 3 samples minutes apart: 1.1565, 1.1722, 1.1722; down from 1.26)"},
-    "Vast.ai - B200":                       {"provider": "Vast.ai",   "gpu": "B200",  "cost_hr": 10.01, "vram_gb": 192, "notes": "Marketplace median, verified hosts (n=2, very thin market, identical 2-offer set across all 3 samples at 10.0062; up from 8.75 — treat with caution given tiny n"},
-    "Vast.ai - H100 SXM":                   {"provider": "Vast.ai",   "gpu": "H100",  "cost_hr": 3.64,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts (n=6, thin market, 3 samples minutes apart: 3.6584, 3.6378, 3.6378; up sharply from 2.27, continuing this entry's documented volatility)"},
-    "Vast.ai - H200":                       {"provider": "Vast.ai",   "gpu": "H200",  "cost_hr": 4.34,  "vram_gb": 141, "notes": "Marketplace median, verified hosts (n=3, identical offer set across all 3 samples at 4.3443; down from 6.83, thin market)"},
-    "Vast.ai - L4":                         {"provider": "Vast.ai",   "gpu": "L4",    "cost_hr": 0.67,  "vram_gb": 24,  "notes": "Marketplace median, verified hosts (n=4-5, 3 samples minutes apart all converging on 0.6741; unchanged from 0.67)"},
-    "Vast.ai - L40S":                       {"provider": "Vast.ai",   "gpu": "L40S",  "cost_hr": 0.80,  "vram_gb": 48,  "notes": "Marketplace median, verified hosts (n=6-7, 3 samples minutes apart ~0.8015-0.8025; unchanged)"},
-    "Vast.ai - RTX PRO 6000":               {"provider": "Vast.ai",   "gpu": "RTX PRO 6000", "cost_hr": 1.73, "vram_gb": 96, "notes": "Marketplace median, Server Edition (n=17-19, 3 samples minutes apart 1.7363, 1.7218, 1.7218; essentially unchanged from 1.73)"},
+    "Vast.ai - A100 SXM 80GB":              {"provider": "Vast.ai",   "gpu": "A100",  "cost_hr": 1.12,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts, 80GB only (num_gpus=1 filter, n=7, 3 samples minutes apart all 1.1218-1.1504; down slightly from 1.17)"},
+    "Vast.ai - B200":                       {"provider": "Vast.ai",   "gpu": "B200",  "cost_hr": 9.69,  "vram_gb": 192, "notes": "Marketplace median, verified hosts (n=4, up from n=2 but still a thin market, identical 4-offer set across all 3 samples at 9.6937; down slightly from 10.01)"},
+    "Vast.ai - H100 SXM":                   {"provider": "Vast.ai",   "gpu": "H100",  "cost_hr": 2.34,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts (n=7, 3 samples minutes apart all 2.3444; down sharply from 3.64, continuing this entry's documented volatility)"},
+    "Vast.ai - H200":                       {"provider": "Vast.ai",   "gpu": "H200",  "cost_hr": 4.34,  "vram_gb": 141, "notes": "Marketplace median, verified hosts (n=7, identical offer set across 3 samples at 4.3443; unchanged)"},
+    "Vast.ai - L4":                         {"provider": "Vast.ai",   "gpu": "L4",    "cost_hr": 0.34,  "vram_gb": 24,  "notes": "Marketplace median, verified hosts (n=6, 3 samples minutes apart all converging on 0.3356; down sharply from 0.67 as a cheaper offer cluster entered the market)"},
+    "Vast.ai - L40S":                       {"provider": "Vast.ai",   "gpu": "L40S",  "cost_hr": 0.80,  "vram_gb": 48,  "notes": "Marketplace median, verified hosts (n=6, 3 samples minutes apart ~0.7889-0.8015; unchanged)"},
+    "Vast.ai - RTX PRO 6000":               {"provider": "Vast.ai",   "gpu": "RTX PRO 6000", "cost_hr": 1.67, "vram_gb": 96, "notes": "Marketplace median, Server Edition (n=25, 3 samples minutes apart all 1.6689; down slightly from 1.73, within this entry's historical oscillation band"},
 }
 
 GPU_PROVIDERS = sorted(set(v["provider"] for v in GPU_LIBRARY.values()))

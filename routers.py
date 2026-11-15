@@ -1,6 +1,6 @@
 """
 Router / Gateway Library — fees for buying API models through a router
-Pricing as of November 8, 2026
+Pricing as of November 15, 2026
 
 Sources: openrouter.ai/docs/faq, requesty.ai/pricing, opper.ai/pricing
 
@@ -60,10 +60,11 @@ ROUTER_AVAILABILITY = {
     'GPT-5 Nano': ('OpenRouter', 'Opper', 'Requesty'),
     'GPT-4.1': ('OpenRouter', 'Opper', 'Requesty'),
     'GPT-4.1 Mini': ('OpenRouter', 'Opper', 'Requesty'),
-    'GPT-4.1 Nano': ('OpenRouter', 'Opper', 'Requesty'),
     'o3': ('OpenRouter', 'Opper', 'Requesty'),
     'GPT-Rosalind Research': (),
     'GPT-Rosalind Discovery': (),
+    'Claude Fable 5.2': ('OpenRouter', 'Opper', 'Requesty'),
+    'Claude Mythos 5.2': (),
     'Claude Fable 5.1': ('OpenRouter', 'Opper', 'Requesty'),
     'Claude Mythos 5.1': (),
     'Claude Fable 5': ('OpenRouter', 'Opper', 'Requesty'),
@@ -148,5 +149,6 @@ ROUTER_AVAILABILITY = {
     'Muse Glimmer 30B': ('OpenRouter', 'Opper', 'Requesty'),
     'Llama 4 Maverick': ('OpenRouter', 'Opper', 'Requesty'),
     'Llama 4 Scout': ('OpenRouter', 'Opper'),
+    'Muse Ember': ('OpenRouter',),
 }
 # END GENERATED
