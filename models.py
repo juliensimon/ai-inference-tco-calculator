@@ -1,6 +1,6 @@
 """
 API Model Library — per-token inference pricing
-Pricing as of November 15, 2026
+Pricing as of November 22, 2026
 
 Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
          ai.google.dev/gemini-api/docs/pricing, docs.x.ai/docs/models,
@@ -11,12 +11,15 @@ Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
 # "direct": False marks a model priced from third-party hosts on OpenRouter:
 # there is no first-party API at that price, so it can only be bought via a router.
 MODEL_LIBRARY = {
+    "GPT-6.2 Astra":         {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "New GPT-6.2 flagship generation, succeeds GPT-6 Astra. Long-context (>272K) $16/$60. Cached input $0.40. Added Nov 22, 2026 refresh"},
+    "GPT-6.2 Sol":           {"provider": "OpenAI",    "input": 2,     "output": 10,    "notes": "Balanced GPT-6.2 tier. Long-context (>272K) $4/$15. Cached input $0.10. Added Nov 22, 2026 refresh"},
+    "GPT-6.2 Astra for Law": {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "Legal model configuration of GPT-6.2 Astra, same rate. Long-context (>272K) $16/$60. Cached input $0.40. Promotional pricing available at least through Dec 31, 2026. Added Nov 22, 2026 refresh"},
     "GPT-6.1 Sol":           {"provider": "OpenAI",    "input": 2,     "output": 10,    "notes": "Near-Astra performance at Sol pricing, Sep 29, 2026, 1.05M context. Long-context (>272K) $4/$15. Cached input $0.10"},
     "GPT-6 Astra":           {"provider": "OpenAI",    "input": 10,    "output": 50,    "notes": "GPT-6 flagship, 1.05M context, Sep 2026. Long-context (>272K) $20/$75. Cached input $1"},
     "GPT-6 Sol":             {"provider": "OpenAI",    "input": 2,     "output": 10,    "notes": "Balanced GPT-6 tier, 1.05M context, Sep 2026. Long-context (>272K) $4/$15. Cached input $0.20"},
     "GPT-6 Luna":            {"provider": "OpenAI",    "input": 0.10,  "output": 0.50,  "notes": "Cost GPT-6 tier, 1.05M context, Sep 2026. Long-context $0.20/$0.75"},
     "GPT-6.1 Terra":         {"provider": "OpenAI",    "input": 1,     "output": 5,     "notes": "New mid-tier GPT-6.1 variant (below Sol), Nov 2026. Cached input $0.05. Added Nov 1, 2026 refresh"},
-    "GPT-6 Rosalind":        {"provider": "OpenAI",    "input": 15,    "output": 75,    "notes": "Life-sciences trusted-access tier (GPT-6 generation, pricier than Rosalind Research/Discovery). Long-context (>272K) $30/$112.50, cached $3. Cached input $1.50. Added Nov 1, 2026 refresh"},
+    "GPT-6 Rosalind":        {"provider": "OpenAI",    "input": 10,    "output": 50,    "notes": "Life-sciences trusted-access tier (GPT-6 generation). Repriced down from $15/$75 to match GPT-6 Astra's rate; long-context (>272K) now $20/$75, cached $2 (was $30/$112.50/$3). Cached input $1. Added Nov 1, 2026 refresh, repriced Nov 22, 2026"},
     "GPT-6 Astra for Law":   {"provider": "OpenAI",    "input": 10,    "output": 50,    "notes": "Legal model configuration, same rate as GPT-6 Astra. Cached input $1. Promotional pricing at least through Dec 31, 2026. Added Nov 8, 2026 refresh"},
     "GPT-6 Cyber":           {"provider": "OpenAI",    "input": 20,    "output": 100,   "notes": "New top-tier cyber model (above GPT-5.6 Cyber/GPT-5.5 Cyber, both still $12.5/$75). Cached input $2. Added Nov 8, 2026 refresh"},
     "GPT-5.6 Sol":           {"provider": "OpenAI",    "input": 4,     "output": 20,    "notes": "Frontier tier, 1.05M context. Long-context (>272K) $8/$30. Promo rate; page now says \"available until November 30, 2026\" (firmed up from \"at least through Nov 21, 2026\")"},
@@ -89,7 +92,7 @@ MODEL_LIBRARY = {
     "Voxtral Small":         {"provider": "Mistral",   "input": 0.1,   "output": 0.4,   "notes": "Audio-input instruct model; text-token rates (audio priced per minute)"},
     "DeepSeek V4.1 Flash":   {"provider": "DeepSeek",  "input": 0.15,  "output": 0.6,   "notes": "First-party API (deepseek-flash), off-peak cache-miss, 1M context, Sep 10, 2026; updated to V4.1-Flash-1017 Oct 17, 2026 (no price change). Peak (01-04 & 06-10 UTC, Mon-Fri) 2x: $0.30/$1.20"},
     "DeepSeek V4 Pro":       {"provider": "DeepSeek",  "input": 0.462, "output": 1.386, "notes": "Phased out by DeepSeek Sep 14, 2026 (first-party requests route to V4.1 Flash). V4-Pro-0813 via OpenRouter third-party hosts", "direct": False},
-    "DeepSeek V4 Flash":     {"provider": "DeepSeek",  "input": 0.03,  "output": 0.32,  "notes": "Retired by DeepSeek Sep 10, 2026 (routes to V4.1 Flash). V4-Flash-0731 via OpenRouter third-party hosts", "direct": False},
+    "DeepSeek V4 Flash":     {"provider": "DeepSeek",  "input": 0.13,  "output": 0.265, "notes": "Retired by DeepSeek Sep 10, 2026 (routes to V4.1 Flash). V4-Flash-0731 via OpenRouter third-party hosts; repriced to the two middle-ranked hosts of 26 (Venice $0.13/$0.26, CoreWeave $0.13/$0.27 — input tied exactly), up from $0.03/$0.32. Pool still wide ($0.044-$0.44)", "direct": False},
     "Qwen3.8 Max":           {"provider": "Alibaba",   "input": 2,     "output": 6,     "notes": "2.4T A95B multimodal, 1M context. Model Studio (Singapore) ≤1M tier"},
     "Qwen3.8 2.4T A95B":     {"provider": "Alibaba",   "input": 2,     "output": 6,     "notes": "Open-weights 2.4T MoE (95B active), 1M context. Via OpenRouter.", "direct": False},
     "Qwen3.8 27B":           {"provider": "Alibaba",   "input": 0.42,  "output": 3.0,    "notes": "Open-weights 27B, Aug 2026. Via OpenRouter; Model Studio first-party $0.50/$3.00", "direct": False},
@@ -109,10 +112,10 @@ MODEL_LIBRARY = {
     "Kimi K2.7 Code":        {"provider": "Moonshot",   "input": 0.95,  "output": 4,     "notes": "Coding-specialised. Cache-hit input $0.19. Moonshot plans to retire the whole K2 series by end of Dec 2026 (blocked for new signups from Oct 31, 2026); still billable"},
     "Kimi K2.7 Code Highspeed": {"provider": "Moonshot", "input": 1.90, "output": 8,     "notes": "Faster-serving K2.7 Code tier, 2x rate. Cache-hit input $0.38. K2 series retiring end of Dec 2026 (new signups blocked Oct 31, 2026)"},
     "Kimi K2.6":             {"provider": "Moonshot",   "input": 0.95,  "output": 4,     "notes": "262K context. Cache-hit input $0.16. K2 series retiring end of Dec 2026 (new signups blocked Oct 31, 2026)"},
-    "Kimi K2.5":             {"provider": "Moonshot",   "input": 0.532, "output": 3.325, "notes": "Retired from Moonshot API Aug 31, 2026; third-party hosts via OpenRouter (median of 5 hosts, up from $0.45/$2.25).", "direct": False},
+    "Kimi K2.5":             {"provider": "Moonshot",   "input": 0.57,  "output": 2.85,  "notes": "Retired from Moonshot API Aug 31, 2026; third-party hosts via OpenRouter. Host pool shrank to 3 (SiliconFlow $0.50/$2.50, Novita $0.57/$2.85, Amazon Bedrock $0.60/$3.00); repriced to the median host (Novita), up from $0.532/$3.325.", "direct": False},
     "MiniMax M3.1 Flash":    {"provider": "MiniMax",    "input": 0.15,  "output": 0.6,   "notes": "New MiniMax flash tier, Oct 2026. Via OpenRouter (median of 8 hosts converging at $0.15/$0.60 of 13 live; outliers $0.09-$0.30).", "direct": False},
     "MiniMax M3":            {"provider": "MiniMax",    "input": 0.3,   "output": 1.2,   "notes": "Latest MiniMax flagship, Jun 2026. Via OpenRouter.", "direct": False},
-    "MiniMax M2.7":          {"provider": "MiniMax",    "input": 0.30,  "output": 1.20,  "notes": "Previous flagship. Via OpenRouter (median of 6 hosts, up from $0.21/$0.84 single-cheapest-host read).", "direct": False},
+    "MiniMax M2.7":          {"provider": "MiniMax",    "input": 0.60,  "output": 1.80,  "notes": "Previous flagship. Via OpenRouter; host pool shrank to a single remaining host (Groq $0.60/$1.80, was 2 hosts at $0.30/$1.20) — repriced to the sole host.", "direct": False},
     "MiniMax M2.5":          {"provider": "MiniMax",    "input": 0.30,  "output": 1.20,  "notes": "Older flagship. Via OpenRouter (median of 8 hosts, up from $0.27/$1.08).", "direct": False},
     "GLM 5.3":               {"provider": "Zhipu",      "input": 1.4,   "output": 4.4,   "notes": "Latest Z.ai flagship, Aug 2026. First-party API"},
     "GLM 5.3 Flash":         {"provider": "Zhipu",      "input": 0.15,  "output": 0.50,  "notes": "1M context, Aug 2026. Launch promo rate became the standard price after the Sep 9, 2026 promo window; no reversion followed"},
