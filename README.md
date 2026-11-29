@@ -21,7 +21,7 @@ How much does it *really* cost to run inference in production? This calculator c
   <img src="https://img.shields.io/badge/Models-122-blue" alt="122 models">
   <img src="https://img.shields.io/badge/GPU%20Instances-119-green" alt="119 GPU instances">
   <img src="https://img.shields.io/badge/GPU%20Providers-9-orange" alt="9 providers">
-  <img src="https://img.shields.io/badge/Pricing-November%2022%2C%202026-red" alt="November 22, 2026 pricing">
+  <img src="https://img.shields.io/badge/Pricing-November%2029%2C%202026-red" alt="November 29, 2026 pricing">
 </p>
 
 ## Inference Deployment Options Compared
@@ -97,7 +97,7 @@ openai.com, platform.claude.com, ai.google.dev, docs.x.ai, api-docs.deepseek.com
 ### GPU Instance Pricing
 aws.amazon.com, cloud.google.com, azure.microsoft.com, coreweave.com, crusoe.ai, lambda.ai, runpod.io, together.ai, vast.ai
 
-All pricing as of November 22, 2026. Pricing is refreshed automatically every Sunday by a scheduled agent that verifies each change against the provider's own pricing page. Contributions welcome to keep pricing current.
+All pricing as of November 29, 2026. Pricing is refreshed automatically every Sunday by a scheduled agent that verifies each change against the provider's own pricing page. Contributions welcome to keep pricing current.
 
 ## Contributing
 

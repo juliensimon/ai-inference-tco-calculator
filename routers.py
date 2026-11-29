@@ -1,6 +1,6 @@
 """
 Router / Gateway Library — fees for buying API models through a router
-Pricing as of November 22, 2026
+Pricing as of November 29, 2026
 
 Sources: openrouter.ai/docs/faq, requesty.ai/pricing, opper.ai/pricing
 
@@ -99,12 +99,11 @@ ROUTER_AVAILABILITY = {
     'Grok 4.5': ('OpenRouter', 'Opper', 'Requesty'),
     'Grok 4.3': ('OpenRouter', 'Opper', 'Requesty'),
     'Grok 4.20': ('OpenRouter', 'Opper'),
-    'Grok Build 0.1': ('Opper', 'Requesty'),
     'Grok 4.20 Multi-Agent': ('OpenRouter',),
     'Mistral Large 4': ('Opper', 'Requesty'),
     'Mistral Large 3': ('OpenRouter', 'Opper', 'Requesty'),
     'Mistral Medium 3.5': ('OpenRouter', 'Opper', 'Requesty'),
-    'Mistral Small 4': ('OpenRouter', 'Opper', 'Requesty'),
+    'Mistral Small 4': ('OpenRouter', 'Opper'),
     'Codestral': ('OpenRouter', 'Opper', 'Requesty'),
     'Ministral 3 14B': (),
     'Ministral 3 8B': (),
@@ -113,8 +112,9 @@ ROUTER_AVAILABILITY = {
     'DeepSeek V4.1 Flash': ('OpenRouter', 'Opper', 'Requesty'),
     'DeepSeek V4 Pro': ('OpenRouter', 'Opper', 'Requesty'),
     'DeepSeek V4 Flash': ('OpenRouter', 'Opper', 'Requesty'),
+    'Qwen4 Max': ('OpenRouter', 'Opper', 'Requesty'),
     'Qwen3.8 Max': ('OpenRouter', 'Opper', 'Requesty'),
-    'Qwen3.8 2.4T A95B': ('OpenRouter', 'Opper', 'Requesty'),
+    'Qwen3.8 2.4T A95B': ('OpenRouter', 'Opper'),
     'Qwen3.8 27B': ('OpenRouter', 'Opper', 'Requesty'),
     'Qwen3.8 Flash': ('OpenRouter', 'Opper', 'Requesty'),
     'Qwen3.7 Max': ('OpenRouter', 'Opper', 'Requesty'),
@@ -135,7 +135,7 @@ ROUTER_AVAILABILITY = {
     'Kimi K2.5': ('OpenRouter', 'Opper', 'Requesty'),
     'MiniMax M3.1 Flash': ('OpenRouter', 'Opper', 'Requesty'),
     'MiniMax M3': ('OpenRouter', 'Opper', 'Requesty'),
-    'MiniMax M2.7': ('OpenRouter', 'Opper', 'Requesty'),
+    'MiniMax M2.7': ('OpenRouter', 'Opper'),
     'MiniMax M2.5': ('OpenRouter', 'Opper', 'Requesty'),
     'GLM 5.3': ('OpenRouter', 'Opper', 'Requesty'),
     'GLM 5.3 Flash': ('OpenRouter', 'Opper', 'Requesty'),
@@ -149,8 +149,8 @@ ROUTER_AVAILABILITY = {
     'Muse Spark 1.2': ('OpenRouter', 'Opper'),
     'Muse Spark 1.2 Contributor': ('OpenRouter',),
     'Muse Spark 1.1': ('OpenRouter',),
-    'Muse Glimmer 30B': ('OpenRouter', 'Opper', 'Requesty'),
-    'Llama 4 Maverick': ('OpenRouter', 'Opper', 'Requesty'),
+    'Muse Glimmer 30B': ('OpenRouter', 'Opper'),
+    'Llama 4 Maverick': ('OpenRouter', 'Opper'),
     'Llama 4 Scout': ('OpenRouter', 'Opper'),
     'Muse Ember': ('OpenRouter',),
 }
