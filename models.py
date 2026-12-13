@@ -1,6 +1,6 @@
 """
 API Model Library — per-token inference pricing
-Pricing as of December 6, 2026
+Pricing as of December 13, 2026
 
 Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
          ai.google.dev/gemini-api/docs/pricing, docs.x.ai/docs/models,
@@ -11,6 +11,7 @@ Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
 # "direct": False marks a model priced from third-party hosts on OpenRouter:
 # there is no first-party API at that price, so it can only be bought via a router.
 MODEL_LIBRARY = {
+    "GPT-6.3 Astra":         {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "New OpenAI flagship, succeeds GPT-6.2 Astra at the top of the lineup; GPT-6.2 Astra remains live, unchanged, same rate. Long-context (>272K) $16/$60. Cached input $0.40. Added Dec 13, 2026 refresh"},
     "GPT-6.2 Astra":         {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "New GPT-6.2 flagship generation, succeeds GPT-6 Astra. Long-context (>272K) $16/$60. Cached input $0.40. Added Nov 22, 2026 refresh"},
     "GPT-6.2 Sol":           {"provider": "OpenAI",    "input": 2,     "output": 10,    "notes": "Balanced GPT-6.2 tier. Long-context (>272K) $4/$15. Cached input $0.10. Added Nov 22, 2026 refresh"},
     "GPT-6.2 Astra for Law": {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "Legal model configuration of GPT-6.2 Astra, same rate. Long-context (>272K) $16/$60. Cached input $0.40. Promotional pricing available at least through Dec 31, 2026. Added Nov 22, 2026 refresh"},
@@ -37,13 +38,8 @@ MODEL_LIBRARY = {
     "GPT-5.2 Pro":           {"provider": "OpenAI",    "input": 21,    "output": 168,   "notes": "Reasoning variant, 400K context (Mar 2026 halving reverted)"},
     "GPT-5.2":               {"provider": "OpenAI",    "input": 1.75,  "output": 14,    "notes": "Dec 2025 flagship (Mar 2026 halving reverted)"},
     "GPT-5.1":               {"provider": "OpenAI",    "input": 1.25,  "output": 10,    "notes": "Coding-optimized (Mar 2026 halving reverted). Deprecated Oct 1, 2026, shuts down Apr 1, 2027, replacement gpt-6-sol"},
-    "GPT-5 Pro":             {"provider": "OpenAI",    "input": 15,    "output": 120,   "notes": "Highest-cost GPT-5 reasoning tier"},
-    "GPT-5":                 {"provider": "OpenAI",    "input": 1.25,  "output": 10,    "notes": "Aug 2025 flagship, 400K context. Retires Dec 11, 2026"},
-    "GPT-5 Mini":            {"provider": "OpenAI",    "input": 0.25,  "output": 2,     "notes": "Efficient mid-tier. Retires Dec 11, 2026"},
-    "GPT-5 Nano":            {"provider": "OpenAI",    "input": 0.05,  "output": 0.4,   "notes": "Cheapest OpenAI option"},
     "GPT-4.1":               {"provider": "OpenAI",    "input": 2,     "output": 8,     "notes": "Strong all-rounder, 1M context"},
     "GPT-4.1 Mini":          {"provider": "OpenAI",    "input": 0.4,   "output": 1.6,   "notes": "Efficient mid-tier, 1M context"},
-    "o3":                    {"provider": "OpenAI",    "input": 2,     "output": 8,     "notes": "Reasoning model. Retires Dec 11, 2026"},
     "GPT-Rosalind Research": {"provider": "OpenAI",    "input": 5,     "output": 25,    "notes": "Life-sciences reasoning model (biology/drug discovery). Trusted-access program only (qualified research orgs); billing begins Oct 5, 2026. Cached input $0.50; no cache-write pricing"},
     "GPT-Rosalind Discovery": {"provider": "OpenAI",   "input": 5,     "output": 25,    "notes": "Second GPT-Rosalind life-sciences tier, same rate as Rosalind Research. Trusted-access program only. Cached input $0.50; no cache-write pricing. Added Oct 25, 2026 refresh"},
     "Claude Fable 5.2":      {"provider": "Anthropic", "input": 8,     "output": 40,    "notes": "New most-capable Anthropic model, 1M context. Retires not sooner than Nov 9, 2027. Cache read 2.5%. Added Nov 15, 2026 refresh"},
@@ -63,7 +59,10 @@ MODEL_LIBRARY = {
     "Claude Opus 4.6":       {"provider": "Anthropic", "input": 5,     "output": 25,    "notes": "Previous Opus generation, 1M context"},
     "Claude Sonnet 4.6":     {"provider": "Anthropic", "input": 3,     "output": 15,    "notes": "Previous Sonnet, 1M context"},
     "Claude Opus 4.5":       {"provider": "Anthropic", "input": 5,     "output": 25,    "notes": "Legacy Opus. Deprecated Nov 23, 2026, retirement date Jan 22, 2027, replacement claude-opus-5-5. Price unchanged, still billable"},
-    "Gemini 4 Argon":        {"provider": "Google",    "input": 2,     "output": 10,    "notes": "New Google flagship reasoning model, Oct 13, 2026. Not on Free tier. Promo rate through Nov 30, 2026; list $4/$20 from Dec 1, 2026. Context caching $0.10 (promo)/$0.20 (list)"},
+    "Gemini 4 Argon":        {"provider": "Google",    "input": 4,     "output": 20,    "notes": "New Google flagship reasoning model, Oct 13, 2026. Not on Free tier. Promo ($2/$10) ended as scheduled Nov 30, 2026; now at list $4/$20 (cache read $0.20) confirmed live Dec 1, 2026. Repriced Dec 13, 2026 refresh. Sourced from Vertex AI pricing (cloud.google.com/vertex-ai/generative-ai/pricing); ai.google.dev/aistudio.google.com both unreachable this refresh (network policy)"},
+    "Gemini 4 Carbon":       {"provider": "Google",    "input": 4,     "output": 20,    "notes": "New Google model, same tier/price as Gemini 4 Argon. Had introductory pricing (confirmed input $2.00) through Nov 30, 2026; now at list $4/$20, cache read $0.20. Sourced from Vertex AI pricing; ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 13, 2026 refresh"},
+    "Gemini 4 Neon":         {"provider": "Google",    "input": 3,     "output": 15,    "notes": "New Google model, mid-tier of the Gemini 4 Argon/Carbon/Neon/Hydrogen family. Cache read $0.15. Sourced from Vertex AI pricing; ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 13, 2026 refresh"},
+    "Gemini 4 Hydrogen":     {"provider": "Google",    "input": 1.5,   "output": 7.5,   "notes": "New Google model, budget tier of the Gemini 4 family. Cache read $0.075. Sourced from Vertex AI pricing; ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 13, 2026 refresh"},
     "Gemini 3.8 Flash":      {"provider": "Google",    "input": 0.75,  "output": 3.75,  "notes": "Latest Google flagship, GA Sep 2, 2026, 1M context. Promo rate; list $1.50/$7.50 from Jan 1, 2027"},
     "Gemini 3.6 Flash":      {"provider": "Google",    "input": 0.75,  "output": 3.75,  "notes": "Jul 2026. Promo rate; list $1.50/$7.50 from Jan 1, 2027"},
     "Gemini 3.5 Flash-Lite": {"provider": "Google",    "input": 0.3,   "output": 2.5,   "notes": "Cost-efficient 3.5 variant, Jul 2026"},
@@ -89,12 +88,12 @@ MODEL_LIBRARY = {
     "Ministral 3 3B":        {"provider": "Mistral",   "input": 0.1,   "output": 0.1,   "notes": "Smallest Ministral, 131K context; flat input/output rate"},
     "Voxtral Small":         {"provider": "Mistral",   "input": 0.1,   "output": 0.4,   "notes": "Audio-input instruct model; text-token rates (audio priced per minute)"},
     "DeepSeek V4.1 Flash":   {"provider": "DeepSeek",  "input": 0.15,  "output": 0.6,   "notes": "First-party API (deepseek-flash), off-peak cache-miss, 1M context, Sep 10, 2026; updated to V4.1-Flash-1017 Oct 17, 2026 (no price change). Peak (01-04 & 06-10 UTC, Mon-Fri) 2x: $0.30/$1.20"},
-    "DeepSeek V4 Pro":       {"provider": "DeepSeek",  "input": 0.462, "output": 1.386, "notes": "Phased out by DeepSeek Sep 14, 2026 (first-party requests route to V4.1 Flash). V4-Pro-0813 via OpenRouter third-party hosts", "direct": False},
+    "DeepSeek V4 Pro":       {"provider": "DeepSeek",  "input": 1.30,  "output": 2.60,  "notes": "Phased out by DeepSeek Sep 14, 2026 (first-party requests still route to V4.1 Flash rates as of this refresh — api-docs.deepseek.com/news/news260910 confirmed not reverted; the still-listed $0.66/$1.98 first-party pricing-table row is the known trap, not the billed rate). V4-Pro-0813 via OpenRouter third-party hosts: filtering out flex/priority service tiers now gives a clean n=15 standard-tier pool (was an unusably wide 25-host spread before this filter), median host DeepInfra $1.30/$2.60 (was $0.462/$1.386). Repriced Dec 13, 2026 refresh", "direct": False},
     "DeepSeek V4 Flash":     {"provider": "DeepSeek",  "input": 0.13,  "output": 0.265, "notes": "Retired by DeepSeek Sep 10, 2026 (routes to V4.1 Flash). V4-Flash-0731 via OpenRouter third-party hosts; repriced to the two middle-ranked hosts of 26 (Venice $0.13/$0.26, CoreWeave $0.13/$0.27 — input tied exactly), up from $0.03/$0.32. Pool still wide ($0.044-$0.44)", "direct": False},
     "Qwen4 Max":             {"provider": "Alibaba",   "input": 1.5,   "output": 4.5,   "notes": "New Alibaba flagship, Nov 2026. Model Studio (Singapore) ≤1M tier, non-thinking and thinking modes. Also on OpenRouter (qwen/qwen4-max). Added Nov 29, 2026 refresh"},
     "Qwen3.8 Max":           {"provider": "Alibaba",   "input": 2,     "output": 6,     "notes": "2.4T A95B multimodal, 1M context. Model Studio (Singapore) ≤1M tier"},
     "Qwen3.8 2.4T A95B":     {"provider": "Alibaba",   "input": 2,     "output": 6,     "notes": "Open-weights 2.4T MoE (95B active), 1M context. Via OpenRouter.", "direct": False},
-    "Qwen3.8 27B":           {"provider": "Alibaba",   "input": 0.42,  "output": 3.0,    "notes": "Open-weights 27B, Aug 2026. Via OpenRouter; Model Studio first-party $0.50/$3.00", "direct": False},
+    "Qwen3.8 27B":           {"provider": "Alibaba",   "input": 0.20,  "output": 1.50,  "notes": "Open-weights 27B, Aug 2026. Via OpenRouter; Model Studio first-party $0.50/$3.00. Repriced: filtering out flex/priority service tiers gives a clean n=21 standard-tier pool, median host Reka $0.20/$1.50 (was $0.42/$3.00, a stale single-host read). Repriced Dec 13, 2026 refresh", "direct": False},
     "Qwen3.8 Flash":         {"provider": "Alibaba",   "input": 0.15,  "output": 0.47,  "notes": "Model Studio (Singapore) ≤1M tier, Aug 26, 2026"},
     "Qwen3.7 Max":           {"provider": "Alibaba",   "input": 2.5,   "output": 7.5,   "notes": "Model Studio (Singapore); 50% promo ended Sep 2026"},
     "Qwen3.7 Plus":          {"provider": "Alibaba",   "input": 0.32,  "output": 1.28,  "notes": "Model Studio ≤256K non-thinking; list $0.40/$1.60 less 20%"},

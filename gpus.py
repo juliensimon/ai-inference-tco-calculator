@@ -1,6 +1,6 @@
 """
 GPU Instance Library — per-GPU on-demand hourly pricing for inference
-Pricing as of December 6, 2026
+Pricing as of December 13, 2026
 
 Sources: aws.amazon.com, cloud.google.com, prices.azure.com,
          coreweave.com, crusoe.ai, lambda.ai, runpod.io,
@@ -132,11 +132,11 @@ GPU_LIBRARY = {
     "Together - H200":                      {"provider": "Together",  "gpu": "H200",  "cost_hr": 5.99,  "vram_gb": 141, "notes": "GPU Clusters tier on-demand"},
     # ── Vast.ai ──────────────────────────────────────────────────────────────
     "Vast.ai - A100 SXM 80GB":              {"provider": "Vast.ai",   "gpu": "A100",  "cost_hr": 1.08,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts, 80GB only (num_gpus=1 filter, n=13-14, two independent sessions totalling 6 samples, tight convergence 1.0844-1.1233; down from 1.15)"},
-    "Vast.ai - B200":                       {"provider": "Vast.ai",   "gpu": "B200",  "cost_hr": 9.69,  "vram_gb": 192, "notes": "Marketplace median, verified hosts (n=3, thin market but identical offer set across 2 independent sessions totalling 6 samples, exactly 9.6903 every sample; unchanged)"},
-    "Vast.ai - H100 SXM":                   {"provider": "Vast.ai",   "gpu": "H100",  "cost_hr": 3.43,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts (n=4, two independent sessions totalling 6 samples, converging 3.28-3.48, one 4.00 outlier; up sharply from 2.40, continuing this entry's documented volatility)"},
-    "Vast.ai - H200":                       {"provider": "Vast.ai",   "gpu": "H200",  "cost_hr": 4.71,  "vram_gb": 141, "notes": "Marketplace median, verified hosts (n=3-4, two independent sessions totalling 6 samples, converging 4.41-4.80; down slightly from 5.07)"},
-    "Vast.ai - L4":                         {"provider": "Vast.ai",   "gpu": "L4",    "cost_hr": 0.39,  "vram_gb": 24,  "notes": "Marketplace median, verified hosts (n=6-7, two independent sessions this refresh; still the documented thin bimodal market, medians split 0.3356/0.5756 depending on sample instant; left unchanged, old value sits between the two clusters)"},
-    "Vast.ai - L40S":                       {"provider": "Vast.ai",   "gpu": "L40S",  "cost_hr": 0.80,  "vram_gb": 48,  "notes": "Marketplace median, verified hosts (n=11-12, two independent sessions totalling 6 samples, tight convergence 0.795-0.802; up from 0.70)"},
+    "Vast.ai - B200":                       {"provider": "Vast.ai",   "gpu": "B200",  "cost_hr": 8.62,  "vram_gb": 192, "notes": "Marketplace median, verified hosts (n=4, two independent sessions totalling 6 samples, identical 4-offer set at exactly 8.6179 every single sample; down from 9.69)"},
+    "Vast.ai - H100 SXM":                   {"provider": "Vast.ai",   "gpu": "H100",  "cost_hr": 3.43,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts (n=5-6, two independent sessions totalling 6 samples, 5 of 6 at exactly 3.4053, one 2.9373 outlier; reconfirmed unchanged from 3.43)"},
+    "Vast.ai - H200":                       {"provider": "Vast.ai",   "gpu": "H200",  "cost_hr": 5.17,  "vram_gb": 141, "notes": "Marketplace median, verified hosts (n=3-4, two independent sessions totalling 6 samples, all 6 consistently above the prior value, converging 5.04-5.26, combined median 5.17; up from 4.71)"},
+    "Vast.ai - L4":                         {"provider": "Vast.ai",   "gpu": "L4",    "cost_hr": 0.33,  "vram_gb": 24,  "notes": "Marketplace median, verified hosts (n=6, two independent sessions totalling 6 samples, tight convergence 0.3307-0.331 every sample -- first time this entry's documented thin bimodal market has converged this tightly; down from 0.39)"},
+    "Vast.ai - L40S":                       {"provider": "Vast.ai",   "gpu": "L40S",  "cost_hr": 0.75,  "vram_gb": 48,  "notes": "Marketplace median, verified hosts (n=10-12, two independent sessions totalling 6 samples, tight convergence 0.742-0.750; down from 0.80)"},
     "Vast.ai - RTX PRO 6000":               {"provider": "Vast.ai",   "gpu": "RTX PRO 6000", "cost_hr": 1.60, "vram_gb": 96, "notes": "Marketplace median, Server Edition (n=17-19, two independent sessions totalling 6 samples, tight convergence 1.60-1.61; down from 1.73)"},
 }
 
