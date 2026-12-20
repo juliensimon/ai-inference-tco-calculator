@@ -1,6 +1,6 @@
 """
 Router / Gateway Library — fees for buying API models through a router
-Pricing as of December 13, 2026
+Pricing as of December 20, 2026
 
 Sources: openrouter.ai/docs/faq, requesty.ai/pricing, opper.ai/pricing
 
@@ -102,6 +102,8 @@ ROUTER_AVAILABILITY = {
     'Mistral Large 3': ('OpenRouter', 'Opper', 'Requesty'),
     'Mistral Medium 3.5': ('OpenRouter', 'Opper'),
     'Mistral Small 4': ('OpenRouter', 'Opper'),
+    'Mistral 5 Nano': ('OpenRouter', 'Opper', 'Requesty'),
+    'Mistral 5 Flash': ('OpenRouter', 'Opper', 'Requesty'),
     'Codestral': ('OpenRouter', 'Opper'),
     'Ministral 3 14B': (),
     'Ministral 3 8B': (),
@@ -119,7 +121,7 @@ ROUTER_AVAILABILITY = {
     'Qwen3.7 Plus': ('OpenRouter', 'Opper', 'Requesty'),
     'Qwen3.7 Flash': ('OpenRouter',),
     'Qwen3.6 Flash': ('OpenRouter', 'Opper'),
-    'Qwen3.5 Plus': ('OpenRouter',),
+    'Qwen3.5 Plus': ('OpenRouter', 'Opper'),
     'Qwen3.5 Flash': ('OpenRouter',),
     'Qwen3.5 397B A17B': ('OpenRouter', 'Opper', 'Requesty'),
     'Qwen3 235B A22B': ('OpenRouter', 'Requesty'),
@@ -144,13 +146,14 @@ ROUTER_AVAILABILITY = {
     'Muse Wonder': ('OpenRouter',),
     'Muse Spark Open': ('OpenRouter', 'Opper', 'Requesty'),
     'Muse Spark 1.3': ('OpenRouter', 'Opper', 'Requesty'),
-    'Muse Spark 1.3 Contributor': ('OpenRouter', 'Opper'),
+    'Muse Spark 1.3 Contributor': ('Opper',),
     'Muse Spark 1.2': ('OpenRouter', 'Opper'),
-    'Muse Spark 1.2 Contributor': ('OpenRouter',),
     'Muse Spark 1.1': ('OpenRouter',),
     'Muse Glimmer 30B': ('OpenRouter', 'Opper'),
     'Llama 4 Maverick': ('OpenRouter', 'Opper'),
     'Llama 4 Scout': ('OpenRouter', 'Opper'),
     'Muse Ember': ('OpenRouter',),
+    'Muse Glimmer 1.5': ('OpenRouter',),
+    'Muse Ember 1.1': ('OpenRouter', 'Requesty'),
 }
 # END GENERATED

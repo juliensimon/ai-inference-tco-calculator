@@ -1,6 +1,6 @@
 """
 GPU Instance Library — per-GPU on-demand hourly pricing for inference
-Pricing as of December 13, 2026
+Pricing as of December 20, 2026
 
 Sources: aws.amazon.com, cloud.google.com, prices.azure.com,
          coreweave.com, crusoe.ai, lambda.ai, runpod.io,
@@ -131,13 +131,13 @@ GPU_LIBRARY = {
     "Together - H100":                      {"provider": "Together",  "gpu": "H100",  "cost_hr": 3.99,  "vram_gb": 80,  "notes": "GPU Clusters tier on-demand; Dedicated Inference tier is $5.49"},
     "Together - H200":                      {"provider": "Together",  "gpu": "H200",  "cost_hr": 5.99,  "vram_gb": 141, "notes": "GPU Clusters tier on-demand"},
     # ── Vast.ai ──────────────────────────────────────────────────────────────
-    "Vast.ai - A100 SXM 80GB":              {"provider": "Vast.ai",   "gpu": "A100",  "cost_hr": 1.08,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts, 80GB only (num_gpus=1 filter, n=13-14, two independent sessions totalling 6 samples, tight convergence 1.0844-1.1233; down from 1.15)"},
-    "Vast.ai - B200":                       {"provider": "Vast.ai",   "gpu": "B200",  "cost_hr": 8.62,  "vram_gb": 192, "notes": "Marketplace median, verified hosts (n=4, two independent sessions totalling 6 samples, identical 4-offer set at exactly 8.6179 every single sample; down from 9.69)"},
-    "Vast.ai - H100 SXM":                   {"provider": "Vast.ai",   "gpu": "H100",  "cost_hr": 3.43,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts (n=5-6, two independent sessions totalling 6 samples, 5 of 6 at exactly 3.4053, one 2.9373 outlier; reconfirmed unchanged from 3.43)"},
-    "Vast.ai - H200":                       {"provider": "Vast.ai",   "gpu": "H200",  "cost_hr": 5.17,  "vram_gb": 141, "notes": "Marketplace median, verified hosts (n=3-4, two independent sessions totalling 6 samples, all 6 consistently above the prior value, converging 5.04-5.26, combined median 5.17; up from 4.71)"},
-    "Vast.ai - L4":                         {"provider": "Vast.ai",   "gpu": "L4",    "cost_hr": 0.33,  "vram_gb": 24,  "notes": "Marketplace median, verified hosts (n=6, two independent sessions totalling 6 samples, tight convergence 0.3307-0.331 every sample -- first time this entry's documented thin bimodal market has converged this tightly; down from 0.39)"},
-    "Vast.ai - L40S":                       {"provider": "Vast.ai",   "gpu": "L40S",  "cost_hr": 0.75,  "vram_gb": 48,  "notes": "Marketplace median, verified hosts (n=10-12, two independent sessions totalling 6 samples, tight convergence 0.742-0.750; down from 0.80)"},
-    "Vast.ai - RTX PRO 6000":               {"provider": "Vast.ai",   "gpu": "RTX PRO 6000", "cost_hr": 1.60, "vram_gb": 96, "notes": "Marketplace median, Server Edition (n=17-19, two independent sessions totalling 6 samples, tight convergence 1.60-1.61; down from 1.73)"},
+    "Vast.ai - A100 SXM 80GB":              {"provider": "Vast.ai",   "gpu": "A100",  "cost_hr": 1.06,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts, 80GB only (num_gpus=1 filter, n=14-15, two independent sessions totalling 6 samples, tight convergence 1.039-1.0627; down from 1.08)"},
+    "Vast.ai - B200":                       {"provider": "Vast.ai",   "gpu": "B200",  "cost_hr": 7.24,  "vram_gb": 192, "notes": "Marketplace median, verified hosts (n=4-5, two independent sessions totalling 6 samples, 5 of 6 at exactly 7.235, one 7.5021 outlier; down from 8.62)"},
+    "Vast.ai - H100 SXM":                   {"provider": "Vast.ai",   "gpu": "H100",  "cost_hr": 3.43,  "vram_gb": 80,  "notes": "Marketplace median, verified hosts (n=5-7, two independent sessions totalling 6 samples, did NOT converge this refresh -- spread 2.419-3.405; left unchanged at 3.43, which sits within that spread)"},
+    "Vast.ai - H200":                       {"provider": "Vast.ai",   "gpu": "H200",  "cost_hr": 4.67,  "vram_gb": 141, "notes": "Marketplace median, verified hosts (n=4-5, two independent sessions totalling 6 samples, 5 of 6 at 4.673, one 4.511 outlier; down from 5.17)"},
+    "Vast.ai - L4":                         {"provider": "Vast.ai",   "gpu": "L4",    "cost_hr": 0.33,  "vram_gb": 24,  "notes": "Marketplace median, verified hosts (n=5, two independent sessions totalling 6 samples, tight convergence 0.3259-0.326; reconfirmed unchanged from 0.33)"},
+    "Vast.ai - L40S":                       {"provider": "Vast.ai",   "gpu": "L40S",  "cost_hr": 0.74,  "vram_gb": 48,  "notes": "Marketplace median, verified hosts (n=11-12, two independent sessions totalling 6 samples, tight convergence 0.7352-0.7356; down from 0.75)"},
+    "Vast.ai - RTX PRO 6000":               {"provider": "Vast.ai",   "gpu": "RTX PRO 6000", "cost_hr": 1.60, "vram_gb": 96, "notes": "Marketplace median, Server Edition (n=19-21, two independent sessions totalling 6 samples, tight convergence 1.6019-1.6022; reconfirmed unchanged from 1.60)"},
 }
 
 GPU_PROVIDERS = sorted(set(v["provider"] for v in GPU_LIBRARY.values()))

@@ -1,6 +1,6 @@
 """
 API Model Library — per-token inference pricing
-Pricing as of December 13, 2026
+Pricing as of December 20, 2026
 
 Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
          ai.google.dev/gemini-api/docs/pricing, docs.x.ai/docs/models,
@@ -34,10 +34,10 @@ MODEL_LIBRARY = {
     "GPT-5.4":               {"provider": "OpenAI",    "input": 2.5,   "output": 15,    "notes": "Previous flagship, Feb 2026"},
     "GPT-5.4 Mini":          {"provider": "OpenAI",    "input": 0.75,  "output": 4.5,   "notes": "Mid-tier 5.4 variant, Mar 2026"},
     "GPT-5.4 Nano":          {"provider": "OpenAI",    "input": 0.20,  "output": 1.25,  "notes": "Efficient 5.4 variant, Mar 2026"},
-    "GPT-5.3 Codex":         {"provider": "OpenAI",    "input": 1.75,  "output": 14,    "notes": "Base gpt-5.3 retired; gpt-5.3-codex/-chat-latest remain. Deprecated Oct 1, 2026, shuts down Apr 1, 2027, replacement gpt-6-sol"},
+    "GPT-5.3 Codex":         {"provider": "OpenAI",    "input": 1.75,  "output": 14,    "notes": "Base gpt-5.3 retired; gpt-5.3-codex/-chat-latest remain. Deprecated Oct 1, 2026, shuts down Apr 1, 2027, replacement gpt-6.2-sol (corrected from gpt-6-sol per deprecations page, Dec 20, 2026 refresh)"},
     "GPT-5.2 Pro":           {"provider": "OpenAI",    "input": 21,    "output": 168,   "notes": "Reasoning variant, 400K context (Mar 2026 halving reverted)"},
     "GPT-5.2":               {"provider": "OpenAI",    "input": 1.75,  "output": 14,    "notes": "Dec 2025 flagship (Mar 2026 halving reverted)"},
-    "GPT-5.1":               {"provider": "OpenAI",    "input": 1.25,  "output": 10,    "notes": "Coding-optimized (Mar 2026 halving reverted). Deprecated Oct 1, 2026, shuts down Apr 1, 2027, replacement gpt-6-sol"},
+    "GPT-5.1":               {"provider": "OpenAI",    "input": 1.25,  "output": 10,    "notes": "Coding-optimized (Mar 2026 halving reverted). Deprecated Oct 1, 2026, shuts down Apr 1, 2027, replacement gpt-6.2-sol (corrected from gpt-6-sol per deprecations page, Dec 20, 2026 refresh)"},
     "GPT-4.1":               {"provider": "OpenAI",    "input": 2,     "output": 8,     "notes": "Strong all-rounder, 1M context"},
     "GPT-4.1 Mini":          {"provider": "OpenAI",    "input": 0.4,   "output": 1.6,   "notes": "Efficient mid-tier, 1M context"},
     "GPT-Rosalind Research": {"provider": "OpenAI",    "input": 5,     "output": 25,    "notes": "Life-sciences reasoning model (biology/drug discovery). Trusted-access program only (qualified research orgs); billing begins Oct 5, 2026. Cached input $0.50; no cache-write pricing"},
@@ -82,13 +82,15 @@ MODEL_LIBRARY = {
     "Mistral Large 3":       {"provider": "Mistral",   "input": 0.5,   "output": 1.5,   "notes": "675B params, via Mistral API. Deprecated Oct 31, 2026, tentative retirement Apr 30, 2027, replacement Mistral Large 4 (docs.mistral.ai/getting-started/models). Dropped off the live pricing page but still billable; price unchanged"},
     "Mistral Medium 3.5":    {"provider": "Mistral",   "input": 1.5,   "output": 7.5,   "notes": "Mid-tier flagship, 262K context, Jun 2026. Deprecated Oct 31, 2026, tentative retirement Apr 30, 2027, replacement Mistral Large 4. Dropped off the live pricing page but still billable; price unchanged"},
     "Mistral Small 4":       {"provider": "Mistral",   "input": 0.15,  "output": 0.6,   "notes": "Hybrid reasoning, multimodal, 262K context"},
-    "Codestral":             {"provider": "Mistral",   "input": 0.3,   "output": 0.9,   "notes": "Coding specialist, 256K context"},
+    "Mistral 5 Nano":        {"provider": "Mistral",   "input": 0.105, "output": 0.3,   "notes": "New open-weight 95B (6.7B active) MoE edge tier, jointly pretrained with NVIDIA (Nemotron Coalition), 1M context. Cached input $0.0125. Added Dec 20, 2026 refresh"},
+    "Mistral 5 Flash":       {"provider": "Mistral",   "input": 0.21,  "output": 0.6,   "notes": "New Mistral 5 flash tier. Cached input $0.025. Added Dec 20, 2026 refresh"},
+    "Codestral":             {"provider": "Mistral",   "input": 0.3,   "output": 0.9,   "notes": "Coding specialist, 256K context. Deprecated Nov 30, 2026, retires Dec 31, 2026, no replacement listed (docs.mistral.ai/getting-started/models); only Codestral Embed remains on the live pricing page. Price unchanged, still billable; plan to remove after Dec 31, 2026"},
     "Ministral 3 14B":       {"provider": "Mistral",   "input": 0.2,   "output": 0.2,   "notes": "Edge tier, 262K context; flat input/output rate"},
     "Ministral 3 8B":        {"provider": "Mistral",   "input": 0.15,  "output": 0.15,  "notes": "Edge tier, 262K context; flat input/output rate"},
     "Ministral 3 3B":        {"provider": "Mistral",   "input": 0.1,   "output": 0.1,   "notes": "Smallest Ministral, 131K context; flat input/output rate"},
     "Voxtral Small":         {"provider": "Mistral",   "input": 0.1,   "output": 0.4,   "notes": "Audio-input instruct model; text-token rates (audio priced per minute)"},
-    "DeepSeek V4.1 Flash":   {"provider": "DeepSeek",  "input": 0.15,  "output": 0.6,   "notes": "First-party API (deepseek-flash), off-peak cache-miss, 1M context, Sep 10, 2026; updated to V4.1-Flash-1017 Oct 17, 2026 (no price change). Peak (01-04 & 06-10 UTC, Mon-Fri) 2x: $0.30/$1.20"},
-    "DeepSeek V4 Pro":       {"provider": "DeepSeek",  "input": 1.30,  "output": 2.60,  "notes": "Phased out by DeepSeek Sep 14, 2026 (first-party requests still route to V4.1 Flash rates as of this refresh — api-docs.deepseek.com/news/news260910 confirmed not reverted; the still-listed $0.66/$1.98 first-party pricing-table row is the known trap, not the billed rate). V4-Pro-0813 via OpenRouter third-party hosts: filtering out flex/priority service tiers now gives a clean n=15 standard-tier pool (was an unusably wide 25-host spread before this filter), median host DeepInfra $1.30/$2.60 (was $0.462/$1.386). Repriced Dec 13, 2026 refresh", "direct": False},
+    "DeepSeek V4.1 Flash":   {"provider": "DeepSeek",  "input": 0.15,  "output": 0.6,   "notes": "First-party API (deepseek-flash), off-peak cache-miss, 1M context, Sep 10, 2026; updated to V4.1-Flash-1017 Oct 17, 2026, then V4.1-Flash-1214 Dec 14, 2026 (api-docs.deepseek.com/news/news261214; no price change either time). Peak (01-04 & 06-10 UTC, Mon-Fri) 2x: $0.30/$1.20"},
+    "DeepSeek V4 Pro":       {"provider": "DeepSeek",  "input": 1.32,  "output": 3.96,  "notes": "Phased out by DeepSeek Sep 14, 2026 (first-party requests still route to V4.1 Flash rates as of this refresh — api-docs.deepseek.com/news/news260910 confirmed not reverted; the still-listed $0.66/$1.98 first-party pricing-table row is the known trap, not the billed rate). V4-Pro-0813 via OpenRouter third-party hosts: standard-tier pool (flex/priority excluded) grew to a clean n=18, median tie Inworld/BaseTen $1.32/$3.96 (was DeepInfra $1.30/$2.60). Repriced Dec 20, 2026 refresh", "direct": False},
     "DeepSeek V4 Flash":     {"provider": "DeepSeek",  "input": 0.13,  "output": 0.265, "notes": "Retired by DeepSeek Sep 10, 2026 (routes to V4.1 Flash). V4-Flash-0731 via OpenRouter third-party hosts; repriced to the two middle-ranked hosts of 26 (Venice $0.13/$0.26, CoreWeave $0.13/$0.27 — input tied exactly), up from $0.03/$0.32. Pool still wide ($0.044-$0.44)", "direct": False},
     "Qwen4 Max":             {"provider": "Alibaba",   "input": 1.5,   "output": 4.5,   "notes": "New Alibaba flagship, Nov 2026. Model Studio (Singapore) ≤1M tier, non-thinking and thinking modes. Also on OpenRouter (qwen/qwen4-max). Added Nov 29, 2026 refresh"},
     "Qwen3.8 Max":           {"provider": "Alibaba",   "input": 2,     "output": 6,     "notes": "2.4T A95B multimodal, 1M context. Model Studio (Singapore) ≤1M tier"},
@@ -109,7 +111,7 @@ MODEL_LIBRARY = {
     "Kimi K2.7 Code":        {"provider": "Moonshot",   "input": 0.95,  "output": 4,     "notes": "Coding-specialised. Cache-hit input $0.19. Moonshot plans to retire the whole K2 series by end of Dec 2026 (blocked for new signups from Oct 31, 2026); still billable"},
     "Kimi K2.7 Code Highspeed": {"provider": "Moonshot", "input": 1.90, "output": 8,     "notes": "Faster-serving K2.7 Code tier, 2x rate. Cache-hit input $0.38. K2 series retiring end of Dec 2026 (new signups blocked Oct 31, 2026)"},
     "Kimi K2.6":             {"provider": "Moonshot",   "input": 0.95,  "output": 4,     "notes": "262K context. Cache-hit input $0.16. K2 series retiring end of Dec 2026 (new signups blocked Oct 31, 2026)"},
-    "Kimi K2.5":             {"provider": "Moonshot",   "input": 0.57,  "output": 2.85,  "notes": "Retired from Moonshot API Aug 31, 2026; third-party hosts via OpenRouter. Host pool thinned to 2 non-tied hosts this refresh (SiliconFlow $0.50/$2.50, Amazon Bedrock $0.60/$3.00; the prior anchor host Novita is gone) -- left unchanged per the no-clean-median-with-n=2 policy, matches neither remaining host exactly.", "direct": False},
+    "Kimi K2.5":             {"provider": "Moonshot",   "input": 0.60,  "output": 3.00,  "notes": "Retired from Moonshot API Aug 31, 2026; third-party hosts via OpenRouter. Host pool grew to 3 (SiliconFlow $0.50/$2.50, Azure $0.60/$3.00, Amazon Bedrock $0.60/$3.00), clean median tie Azure/Amazon Bedrock -- repriced from $0.57/$2.85. Moonshot's K2 series (incl. K2.5) still due for full retirement by end of Dec 2026, not yet retired as of this refresh.", "direct": False},
     "MiniMax M3.1 Flash":    {"provider": "MiniMax",    "input": 0.15,  "output": 0.6,   "notes": "New MiniMax flash tier, Oct 2026. Via OpenRouter (median of 8 hosts converging at $0.15/$0.60 of 13 live; outliers $0.09-$0.30).", "direct": False},
     "MiniMax M3":            {"provider": "MiniMax",    "input": 0.3,   "output": 1.2,   "notes": "Latest MiniMax flagship, Jun 2026. Via OpenRouter.", "direct": False},
     "MiniMax M2.7":          {"provider": "MiniMax",    "input": 0.60,  "output": 1.80,  "notes": "Previous flagship. Via OpenRouter; host pool shrank to a single remaining host (Groq $0.60/$1.80, was 2 hosts at $0.30/$1.20) — repriced to the sole host.", "direct": False},
@@ -126,12 +128,13 @@ MODEL_LIBRARY = {
     "Muse Spark 1.3":        {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Meta frontier tier, 1M context, Sep 2, 2026. Cached input $0.15. Via OpenRouter.", "direct": False},
     "Muse Spark 1.3 Contributor": {"provider": "Meta",  "input": 0.10,  "output": 0.20,  "notes": "Low-cost Muse Spark 1.3 tier, Sep 2026. Via OpenRouter.", "direct": False},
     "Muse Spark 1.2":        {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Previous Meta frontier tier, Aug 2026. Via OpenRouter.", "direct": False},
-    "Muse Spark 1.2 Contributor": {"provider": "Meta",  "input": 0.10,  "output": 0.20,  "notes": "Low-cost Muse Spark 1.2 tier, Aug 2026. Via OpenRouter.", "direct": False},
     "Muse Spark 1.1":        {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Meta frontier tier, 1M context, Jul 2026. Cached input $0.15. Via OpenRouter.", "direct": False},
     "Muse Glimmer 30B":      {"provider": "Meta",       "input": 0.35,  "output": 1.50,  "notes": "Efficient Muse tier, Aug 2026. Via OpenRouter; host pool grew back to 3 (DeepInfra $0.30/$1.20, Together $0.35/$1.50, Together $0.4375/$1.875) -- repriced to the median host (Together $0.35/$1.50), up from the single-host $0.30/$1.20.", "direct": False},
     "Llama 4 Maverick":      {"provider": "Meta",       "input": 0.35, "output": 1.00, "notes": "Open-weights 400B MoE (17B active). Via OpenRouter, repriced to median of 3 hosts (Parasail $0.35/$1.00, up from single-cheapest-host DigitalOcean $0.1875/$0.6525; Google ties on input at $0.35/$1.15).", "direct": False},
     "Llama 4 Scout":         {"provider": "Meta",       "input": 0.10,  "output": 0.3,   "notes": "Open-weights, efficient Llama 4 variant. Via OpenRouter.", "direct": False},
     "Muse Ember":            {"provider": "Meta",       "input": 0.10,  "output": 0.50,  "notes": "New Meta model, Nov 2026. Via OpenRouter; 2 hosts (Google, Meta) agree exactly. Added Nov 15, 2026 refresh.", "direct": False},
+    "Muse Glimmer 1.5":      {"provider": "Meta",       "input": 0.30,  "output": 1.20,  "notes": "New Meta Glimmer tier, Dec 2026. Via OpenRouter; 2 hosts (DeepInfra, Inworld) agree exactly. Added Dec 20, 2026 refresh.", "direct": False},
+    "Muse Ember 1.1":        {"provider": "Meta",       "input": 0.07,  "output": 0.35,  "notes": "New Meta Ember tier, Dec 2026. Via OpenRouter; 2 hosts (Meta, Google) agree exactly. Added Dec 20, 2026 refresh.", "direct": False},
 }
 
 API_MODELS = [name for name, m in MODEL_LIBRARY.items() if m["input"] is not None]
