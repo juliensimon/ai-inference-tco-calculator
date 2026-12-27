@@ -1,6 +1,6 @@
 """
 API Model Library — per-token inference pricing
-Pricing as of December 20, 2026
+Pricing as of December 27, 2026
 
 Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
          ai.google.dev/gemini-api/docs/pricing, docs.x.ai/docs/models,
@@ -12,6 +12,7 @@ Sources: developers.openai.com/api/docs/pricing, platform.claude.com/docs,
 # there is no first-party API at that price, so it can only be bought via a router.
 MODEL_LIBRARY = {
     "GPT-6.3 Astra":         {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "New OpenAI flagship, succeeds GPT-6.2 Astra at the top of the lineup; GPT-6.2 Astra remains live, unchanged, same rate. Long-context (>272K) $16/$60. Cached input $0.40. Added Dec 13, 2026 refresh"},
+    "GPT-6.3 Astra for Law": {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "Legal model configuration of GPT-6.3 Astra, same rate. Long-context (>272K) $16/$60. Cached input $0.40 (long-context $0.80). Promotional pricing available through Mar 31, 2027. Added Dec 27, 2026 refresh"},
     "GPT-6.2 Astra":         {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "New GPT-6.2 flagship generation, succeeds GPT-6 Astra. Long-context (>272K) $16/$60. Cached input $0.40. Added Nov 22, 2026 refresh"},
     "GPT-6.2 Sol":           {"provider": "OpenAI",    "input": 2,     "output": 10,    "notes": "Balanced GPT-6.2 tier. Long-context (>272K) $4/$15. Cached input $0.10. Added Nov 22, 2026 refresh"},
     "GPT-6.2 Astra for Law": {"provider": "OpenAI",    "input": 8,     "output": 40,    "notes": "Legal model configuration of GPT-6.2 Astra, same rate. Long-context (>272K) $16/$60. Cached input $0.40. Promotional pricing available at least through Dec 31, 2026. Added Nov 22, 2026 refresh"},
@@ -63,6 +64,7 @@ MODEL_LIBRARY = {
     "Gemini 4 Carbon":       {"provider": "Google",    "input": 4,     "output": 20,    "notes": "New Google model, same tier/price as Gemini 4 Argon. Had introductory pricing (confirmed input $2.00) through Nov 30, 2026; now at list $4/$20, cache read $0.20. Sourced from Vertex AI pricing; ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 13, 2026 refresh"},
     "Gemini 4 Neon":         {"provider": "Google",    "input": 3,     "output": 15,    "notes": "New Google model, mid-tier of the Gemini 4 Argon/Carbon/Neon/Hydrogen family. Cache read $0.15. Sourced from Vertex AI pricing; ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 13, 2026 refresh"},
     "Gemini 4 Hydrogen":     {"provider": "Google",    "input": 1.5,   "output": 7.5,   "notes": "New Google model, budget tier of the Gemini 4 family. Cache read $0.075. Sourced from Vertex AI pricing; ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 13, 2026 refresh"},
+    "Gemini Helium":         {"provider": "Google",    "input": 1.5,   "output": 7.5,   "notes": "New Google model, same tier/price as Gemini 4 Hydrogen. Cache read $0.075. Sourced from Vertex AI pricing (cloud.google.com/vertex-ai/generative-ai/pricing); ai.google.dev/aistudio.google.com unreachable this refresh. Added Dec 27, 2026 refresh"},
     "Gemini 3.8 Flash":      {"provider": "Google",    "input": 0.75,  "output": 3.75,  "notes": "Latest Google flagship, GA Sep 2, 2026, 1M context. Promo rate; list $1.50/$7.50 from Jan 1, 2027"},
     "Gemini 3.6 Flash":      {"provider": "Google",    "input": 0.75,  "output": 3.75,  "notes": "Jul 2026. Promo rate; list $1.50/$7.50 from Jan 1, 2027"},
     "Gemini 3.5 Flash-Lite": {"provider": "Google",    "input": 0.3,   "output": 2.5,   "notes": "Cost-efficient 3.5 variant, Jul 2026"},
@@ -105,6 +107,7 @@ MODEL_LIBRARY = {
     "Qwen3.5 Flash":         {"provider": "Alibaba",   "input": 0.1,   "output": 0.4,   "notes": "Model Studio (Singapore) budget tier"},
     "Qwen3.5 397B A17B":     {"provider": "Alibaba",   "input": 0.50,  "output": 3.60,  "notes": "Open-weights 397B MoE (17B active), vision-language. Via OpenRouter; host pool (standard tier) n=5, repriced to median host Parasail $0.50/$3.60 (was $0.55/$3.50; prior anchor hosts Phala/AtlasCloud gone). Model Studio first-party $0.60/$3.60", "direct": False},
     "Qwen3 235B A22B":       {"provider": "Alibaba",   "input": 0.14,  "output": 0.80,  "notes": "Open-weights 235B MoE (22B active), Instruct. Via OpenRouter, qwen3-235b-a22b-2507 snapshot. Standard-tier host pool cleaned to n=3 (GMICloud gone; flex/priority tiers excluded): DeepInfra $0.09/$0.55, Parasail $0.14/$0.80 (median, repriced here), Venice $0.15/$0.75. Model Studio first-party non-thinking $0.70/$2.80 (thinking output $8.40)", "direct": False},
+    "Kimi K3.2 Flash":       {"provider": "Moonshot",   "input": 0.30,  "output": 1.20,  "notes": "New K3 Flash tier, fast/cost-efficient multimodal, 1M context. First-party price confirmed on platform.kimi.ai/docs/pricing ($0.30/$1.20; cache-hit input $0.006; 5m cache-write $0.30, 1h cache-write $0.60), but the page says it \"isn't available on the Kimi API Platform yet -- contact sales for access\"; live and billable today through OpenRouter at the same rate (Moonshot AI's own host). Added Dec 27, 2026 refresh"},
     "Kimi K3.1 Pro":         {"provider": "Moonshot",   "input": 2,     "output": 10,    "notes": "New K3.1 flagship, 3T-class multimodal, 1M context, Oct 2026. First-party API. Cache-hit input $0.20; 5m cache-write $2, 1h cache-write $4"},
     "Kimi K3.1 Pro Highspeed": {"provider": "Moonshot", "input": 4,     "output": 20,    "notes": "Faster-serving K3.1 Pro tier, 2x rate. Cache-hit input $0.20; 5m cache-write $4, 1h cache-write $8"},
     "Kimi K3":               {"provider": "Moonshot",   "input": 3,     "output": 15,    "notes": "2.8T MoE multimodal reasoning, 1M context. Cache-hit input $0.30"},
@@ -126,7 +129,6 @@ MODEL_LIBRARY = {
     "Muse Wonder":           {"provider": "Meta",       "input": 4,     "output": 20,    "notes": "New Meta frontier reasoning model, Oct 2026, 1M context, multimodal (text/image/video/audio/PDF). Via OpenRouter; single host (Meta) as of this refresh, no cross-host median available yet.", "direct": False},
     "Muse Spark Open":       {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Coding-optimized open-weight Muse Spark variant for agentic coding, Oct 15, 2026, 1M context. Via OpenRouter (6 hosts all agree exactly).", "direct": False},
     "Muse Spark 1.3":        {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Meta frontier tier, 1M context, Sep 2, 2026. Cached input $0.15. Via OpenRouter.", "direct": False},
-    "Muse Spark 1.3 Contributor": {"provider": "Meta",  "input": 0.10,  "output": 0.20,  "notes": "Low-cost Muse Spark 1.3 tier, Sep 2026. Via OpenRouter.", "direct": False},
     "Muse Spark 1.2":        {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Previous Meta frontier tier, Aug 2026. Via OpenRouter.", "direct": False},
     "Muse Spark 1.1":        {"provider": "Meta",       "input": 1.25,  "output": 4.25,  "notes": "Meta frontier tier, 1M context, Jul 2026. Cached input $0.15. Via OpenRouter.", "direct": False},
     "Muse Glimmer 30B":      {"provider": "Meta",       "input": 0.35,  "output": 1.50,  "notes": "Efficient Muse tier, Aug 2026. Via OpenRouter; host pool grew back to 3 (DeepInfra $0.30/$1.20, Together $0.35/$1.50, Together $0.4375/$1.875) -- repriced to the median host (Together $0.35/$1.50), up from the single-host $0.30/$1.20.", "direct": False},
